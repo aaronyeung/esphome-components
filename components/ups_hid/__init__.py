@@ -141,7 +141,6 @@ CONFIG_SCHEMA = cv.All(
 
 
 async def to_code(config):
-    esp32.add_idf_component(name="usb")
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
 
