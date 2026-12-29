@@ -2,6 +2,7 @@
 
 import esphome.codegen as cg
 import esphome.config_validation as cv
+from esphome.components import esp32
 from esphome.const import (
     CONF_ID,
     CONF_UPDATE_INTERVAL,
@@ -141,6 +142,10 @@ CONFIG_SCHEMA = cv.All(
 
 
 async def to_code(config):
+    esp32.add_idf_component(
+        name="espressif/usb",
+        ref="^1.7.0",
+    )
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
 
