@@ -144,7 +144,7 @@ CONFIG_SCHEMA = cv.All(
 async def to_code(config):
     esp32.add_idf_component(
         name="espressif/usb",
-        ref="^1.6.0",
+        ref="^1.6.1",
     )
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
